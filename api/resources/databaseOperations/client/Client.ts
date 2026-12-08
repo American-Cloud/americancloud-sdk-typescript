@@ -36,6 +36,8 @@ export class DatabaseOperationsClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseOperations.getStatusDatabaseOperations({
@@ -65,7 +67,7 @@ export class DatabaseOperationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/operations/${core.url.encodePathParam(correlationId)}/status`,
+                `api/v1/databases/operations/${core.url.encodePathParam(correlationId, errors.AmericancloudApiError)}/status`,
             ),
             method: "GET",
             headers: _headers,

@@ -5,6 +5,8 @@ import * as errors from "../../errors/index.js";
 import type * as AmericancloudApi from "../index.js";
 
 export class GatewayTimeoutError extends errors.AmericancloudApiError {
+    public declare readonly body: AmericancloudApi.ApiErrorDto;
+
     constructor(body: AmericancloudApi.ApiErrorDto, rawResponse?: core.RawResponse) {
         super({
             message: "GatewayTimeoutError",
@@ -17,6 +19,6 @@ export class GatewayTimeoutError extends errors.AmericancloudApiError {
             Error.captureStackTrace(this, this.constructor);
         }
 
-        this.name = this.constructor.name;
+        this.name = "GatewayTimeoutError";
     }
 }

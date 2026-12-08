@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -36,6 +37,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.listBlockStorage()
@@ -139,7 +142,10 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.createBlockStorage({
@@ -177,7 +183,7 @@ export class BlockStorageClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: request,
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -207,6 +213,11 @@ export class BlockStorageClient {
                     );
                 case 404:
                     throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );
@@ -243,6 +254,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.getBlockStorage({
@@ -272,7 +285,7 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -343,6 +356,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.deleteBlockStorage({
@@ -372,7 +387,7 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -450,6 +465,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.getCostEstimateBlockStorage({
@@ -487,7 +504,7 @@ export class BlockStorageClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: request,
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -556,6 +573,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.attachBlockStorage({
@@ -586,14 +605,14 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}/attach`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}/attach`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -662,6 +681,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.detachBlockStorage({
@@ -691,7 +712,7 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}/detach`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}/detach`,
             ),
             method: "POST",
             headers: _headers,
@@ -764,6 +785,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.resizeBlockStorage({
@@ -794,14 +817,14 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}/resize`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}/resize`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -870,6 +893,8 @@ export class BlockStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.blockStorage.listSnapshotsBlockStorage({
@@ -903,7 +928,7 @@ export class BlockStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/storage/block-storage/${core.url.encodePathParam(id)}/snapshots`,
+                `api/v1/storage/block-storage/${core.url.encodePathParam(id, errors.AmericancloudApiError)}/snapshots`,
             ),
             method: "GET",
             headers: _headers,

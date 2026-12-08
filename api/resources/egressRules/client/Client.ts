@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -34,6 +35,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.listEgressRules()
@@ -140,6 +143,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.createEgressRules({
@@ -175,7 +180,7 @@ export class EgressRulesClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: request,
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -242,6 +247,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.listByNetworkEgressRules({
@@ -275,7 +282,7 @@ export class EgressRulesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/networks/firewall/egress/network/${core.url.encodePathParam(networkId)}`,
+                `api/v1/networks/firewall/egress/network/${core.url.encodePathParam(networkId, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -350,6 +357,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.getEgressRules({
@@ -379,7 +388,7 @@ export class EgressRulesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id)}`,
+                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -450,6 +459,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.updateEgressRules({
@@ -479,14 +490,14 @@ export class EgressRulesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id)}`,
+                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -553,6 +564,8 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.egressRules.deleteEgressRules({
@@ -582,7 +595,7 @@ export class EgressRulesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id)}`,
+                `api/v1/networks/firewall/egress/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,

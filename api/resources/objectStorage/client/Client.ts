@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -36,6 +37,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.listUnitsObjectStorage({
@@ -143,6 +146,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.createUnitObjectStorage({
@@ -178,7 +183,7 @@ export class ObjectStorageClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: request,
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -247,6 +252,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.listBucketsObjectStorage({
@@ -280,7 +287,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/buckets`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/buckets`,
             ),
             method: "GET",
             headers: _headers,
@@ -357,6 +364,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.createBucketObjectStorage({
@@ -387,14 +396,14 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/buckets`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/buckets`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -463,6 +472,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.getKeysObjectStorage({
@@ -492,7 +503,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/keys`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/keys`,
             ),
             method: "GET",
             headers: _headers,
@@ -562,6 +573,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.listAccessKeysObjectStorage({
@@ -595,7 +608,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/access-keys`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/access-keys`,
             ),
             method: "GET",
             headers: _headers,
@@ -673,6 +686,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.createAccessKeyObjectStorage({
@@ -703,14 +718,14 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/access-keys`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/access-keys`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -785,6 +800,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.deleteAccessKeyObjectStorage({
@@ -815,7 +832,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/access-keys/${core.url.encodePathParam(accessKey)}`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/access-keys/${core.url.encodePathParam(accessKey, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -889,6 +906,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.getCostEstimateObjectStorage()
@@ -986,6 +1005,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.setUserQuotaObjectStorage({
@@ -1015,14 +1036,14 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/quota`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/quota`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -1091,6 +1112,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.deleteUnitObjectStorage({
@@ -1120,7 +1143,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1193,6 +1216,8 @@ export class ObjectStorageClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.objectStorage.deleteBucketObjectStorage({
@@ -1227,7 +1252,7 @@ export class ObjectStorageClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId)}/buckets/${core.url.encodePathParam(bucketName)}`,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/buckets/${core.url.encodePathParam(bucketName, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,

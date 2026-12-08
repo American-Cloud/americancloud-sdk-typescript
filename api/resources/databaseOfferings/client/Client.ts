@@ -36,6 +36,8 @@ export class DatabaseOfferingsClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseOfferings.listDatabaseOfferings()
@@ -138,6 +140,8 @@ export class DatabaseOfferingsClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseOfferings.getDatabaseOfferings({
@@ -167,7 +171,7 @@ export class DatabaseOfferingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/offerings/${core.url.encodePathParam(offeringId)}`,
+                `api/v1/databases/offerings/${core.url.encodePathParam(offeringId, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,

@@ -8,6 +8,55 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-08
+
+Tracks API 1.9.0 through 1.10.1. No method or type is removed or renamed.
+
+### Added
+
+- `vms.createVms`, `vms.scaleVms`, `blockStorage.createBlockStorage` and
+  `publicIps.reservePublicIps` throw `ConflictError` on a `409`, with a typed
+  `ApiErrorDto` body. The API answers `409` with `code`
+  `resource_limit_reached` when the request does not fit the resource limit of
+  your account. The same request gets the same answer, so do not send it
+  again. Contact support to raise the limit, or remove resources that the
+  account no longer uses. Match on `code`, not on the message.
+- `AmericancloudApiError.requestId`: the request ID from the response headers,
+  when the response has one.
+- Request option `additionalBodyParameters`: extra properties that the client
+  merges into the JSON body of one request.
+- `reference.md`: each method of the client, with an example.
+
+### Changed
+
+**Client behaviour.**
+
+- `AmericancloudApiTimeoutError` now extends `AmericancloudApiError`. A
+  `catch` block that tests `instanceof AmericancloudApiError` now also matches
+  a timeout. Test for `AmericancloudApiTimeoutError` first when you handle the
+  two in different ways.
+- A path parameter of `.` or `..`, for example an `id`, throws
+  `AmericancloudApiError` before the client sends the request.
+- An error response whose body is not valid JSON keeps its status code, and
+  `body` holds the raw text.
+- The `name` of each error class is a fixed string, so it stays correct in
+  minified code.
+
+**API answers that are different in these versions.** These need no SDK code
+change.
+
+- `vms.createVms` and `kubernetes.createClusterKubernetes` answer `400` with
+  `code` `network_not_found` for a network that is not in your account or is
+  in a different region. Before, the answer was a `500`.
+- `publicIps.listByVpcPublicIps` and
+  `publicIps.listByIsolatedNetworkPublicIps` answer `404` for a VPC or a
+  network that does not exist in your account.
+- `egressRules.createEgressRules` and `egressRules.updateEgressRules` answer
+  `409` with `code` `egress_rule_overlap` when the rule conflicts with a
+  different rule of the network.
+- `kubernetes.upgradeClusterKubernetes` answers `400` when the cluster is not
+  running, or when the version is not a valid upgrade.
+
 ## [1.8.0] - 2026-11-10
 
 Tracks API 1.8.0.
@@ -357,7 +406,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-typescript/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-typescript/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.10.1
 [1.8.0]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.8.0
 [1.7.2]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.7.2
 [1.7.0]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.7.0

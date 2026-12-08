@@ -34,6 +34,8 @@ export class VmPackagesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.vmPackages.listVmPackages()
@@ -135,6 +137,8 @@ export class VmPackagesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.vmPackages.getVmPackages({
@@ -164,7 +168,7 @@ export class VmPackagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/compute/packages/${core.url.encodePathParam(id)}`,
+                `api/v1/compute/packages/${core.url.encodePathParam(id, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -227,6 +231,8 @@ export class VmPackagesClient {
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.vmPackages.getByLabelVmPackages({
@@ -256,7 +262,7 @@ export class VmPackagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/compute/packages/label/${core.url.encodePathParam(label)}`,
+                `api/v1/compute/packages/label/${core.url.encodePathParam(label, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,

@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -35,6 +36,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.setActiveRepoDatabaseBackups({
@@ -65,14 +68,14 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/repositories/active`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/repositories/active`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -145,6 +148,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.listDatabaseBackups({
@@ -174,7 +179,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups`,
             ),
             method: "GET",
             headers: _headers,
@@ -251,6 +256,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.triggerDatabaseBackups({
@@ -285,14 +292,14 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -365,6 +372,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.getConfigDatabaseBackups({
@@ -394,7 +403,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/config`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/config`,
             ),
             method: "GET",
             headers: _headers,
@@ -473,6 +482,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.updateConfigDatabaseBackups({
@@ -503,14 +514,14 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/config`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/config`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -583,6 +594,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.getScheduleDatabaseBackups({
@@ -616,7 +629,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/schedule`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/schedule`,
             ),
             method: "GET",
             headers: _headers,
@@ -697,6 +710,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.createScheduleDatabaseBackups({
@@ -736,14 +751,14 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/schedule`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/schedule`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -816,6 +831,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.updateScheduleDatabaseBackups({
@@ -855,14 +872,14 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/schedule`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/schedule`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: _body,
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -935,6 +952,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.deleteScheduleDatabaseBackups({
@@ -968,7 +987,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/schedule`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/schedule`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1049,6 +1068,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.getPolicyDatabaseBackups({
@@ -1081,7 +1102,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/policy`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/policy`,
             ),
             method: "GET",
             headers: _headers,
@@ -1162,6 +1183,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.getDatabaseBackups({
@@ -1192,7 +1215,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/${core.url.encodePathParam(backupName)}`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/${core.url.encodePathParam(backupName, errors.AmericancloudApiError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1269,6 +1292,8 @@ export class DatabaseBackupsClient {
      * @throws {@link AmericancloudApi.NotFoundError}
      * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
      *
      * @example
      *     await client.databaseBackups.deleteDatabaseBackups({
@@ -1299,7 +1324,7 @@ export class DatabaseBackupsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.AmericancloudApiEnvironment.Production,
-                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId)}/backups/${core.url.encodePathParam(backupName)}`,
+                `api/v1/databases/clusters/${core.url.encodePathParam(clusterId, errors.AmericancloudApiError)}/backups/${core.url.encodePathParam(backupName, errors.AmericancloudApiError)}`,
             ),
             method: "DELETE",
             headers: _headers,
