@@ -9399,6 +9399,79 @@ await client.snapshots.revertSnapshots({
 </dl>
 </details>
 
+<details><summary><code>client.snapshots.<a href="/src/api/resources/snapshots/client/Client.ts">createSnapshotVm</a>({ ...params }) -> AmericancloudApi.CreateVmResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.snapshots.createSnapshotVm({
+    id: "123e4567-e89b-12d3-a456-426614174000",
+    name: "restored-vm",
+    vmPackage: "standard-custom",
+    vmSpecs: {
+        vcpu: 2,
+        memoryMb: 2048,
+        rootDiskGb: 50
+    },
+    subscriptionPeriod: "hourly"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `AmericancloudApi.CreateSnapshotVmDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SnapshotsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## whoami
 <details><summary><code>client.whoami.<a href="/src/api/resources/whoami/client/Client.ts">getWhoami</a>() -> AmericancloudApi.WhoamiDto</code></summary>
 <dl>

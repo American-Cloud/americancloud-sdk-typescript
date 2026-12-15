@@ -665,4 +665,122 @@ export class SnapshotsClient {
             "/api/v1/storage/snapshots/{id}/revert",
         );
     }
+
+    /**
+     * Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+     *
+     * @param {AmericancloudApi.CreateSnapshotVmDto} request
+     * @param {SnapshotsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link AmericancloudApi.BadRequestError}
+     * @throws {@link AmericancloudApi.UnauthorizedError}
+     * @throws {@link AmericancloudApi.ForbiddenError}
+     * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
+     * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
+     *
+     * @example
+     *     await client.snapshots.createSnapshotVm({
+     *         id: "123e4567-e89b-12d3-a456-426614174000",
+     *         name: "restored-vm",
+     *         vmPackage: "standard-custom",
+     *         vmSpecs: {
+     *             vcpu: 2,
+     *             memoryMb: 2048,
+     *             rootDiskGb: 50
+     *         },
+     *         subscriptionPeriod: "hourly"
+     *     })
+     */
+    public createSnapshotVm(
+        request: AmericancloudApi.CreateSnapshotVmDto,
+        requestOptions?: SnapshotsClient.RequestOptions,
+    ): core.HttpResponsePromise<AmericancloudApi.CreateVmResponseDto> {
+        return core.HttpResponsePromise.fromPromise(this.__createSnapshotVm(request, requestOptions));
+    }
+
+    private async __createSnapshotVm(
+        request: AmericancloudApi.CreateSnapshotVmDto,
+        requestOptions?: SnapshotsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<AmericancloudApi.CreateVmResponseDto>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.AmericancloudApiEnvironment.Production,
+                `api/v1/storage/snapshots/${core.url.encodePathParam(id, errors.AmericancloudApiError)}/create-vm`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as AmericancloudApi.CreateVmResponseDto, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new AmericancloudApi.BadRequestError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new AmericancloudApi.UnauthorizedError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new AmericancloudApi.ForbiddenError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new AmericancloudApi.InternalServerError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.AmericancloudApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/api/v1/storage/snapshots/{id}/create-vm",
+        );
+    }
 }
