@@ -867,7 +867,7 @@ export class PublicIpsClient {
     }
 
     /**
-     * Enables static NAT for the specified public IP by associating it with a virtual machine
+     * Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
      *
      * @param {AmericancloudApi.EnableStaticNatDto} request
      * @param {PublicIpsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -876,6 +876,7 @@ export class PublicIpsClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
      * @throws {@link errors.AmericancloudApiError}
      * @throws {@link errors.AmericancloudApiTimeoutError}
@@ -946,6 +947,11 @@ export class PublicIpsClient {
                     );
                 case 404:
                     throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );

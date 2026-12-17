@@ -19,7 +19,7 @@ export interface CreateFirewallRuleDto {
     endPort?: number;
     /** Source CIDR allowed to reach the rule target. */
     sourceCidrList: string;
-    /** Direction of traffic this rule applies to. */
+    /** Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`. */
     type?: CreateFirewallRuleDto.Type;
 }
 
@@ -32,7 +32,7 @@ export namespace CreateFirewallRuleDto {
         All: "ALL",
     } as const;
     export type Protocol = (typeof Protocol)[keyof typeof Protocol];
-    /** Direction of traffic this rule applies to. */
+    /** Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`. */
     export const Type = {
         Ingress: "Ingress",
         Egress: "Egress",

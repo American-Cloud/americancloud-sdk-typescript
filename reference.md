@@ -706,7 +706,7 @@ await client.vms.createConsoleVms({
 <dl>
 <dd>
 
-Updates the hostname of a virtual machine. The VM must be stopped and started for the change to take effect.
+Updates the hostname of a virtual machine. The new value also becomes the `name` of the VM in `GET /compute/vms/{id}` and `GET /compute/vms`, after a short time. The operating system of the VM uses the new hostname only after the VM is stopped and started, and `message` in the answer repeats this.
 </dd>
 </dl>
 </dd>
@@ -2746,7 +2746,7 @@ await client.publicIps.changeSourceNatIpPublicIps({
 <dl>
 <dd>
 
-Enables static NAT for the specified public IP by associating it with a virtual machine
+Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 </dd>
 </dl>
 </dd>
@@ -3615,6 +3615,20 @@ await client.egressRules.listEgressRules();
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -3767,6 +3781,20 @@ await client.egressRules.getEgressRules({
 <details><summary><code>client.egressRules.<a href="/src/api/resources/egressRules/client/Client.ts">updateEgressRules</a>({ ...params }) -> AmericancloudApi.EgressRuleResponseDto</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -6685,6 +6713,20 @@ await client.dnsRecords.createDnsRecords({
 <details><summary><code>client.dnsRecords.<a href="/src/api/resources/dnsRecords/client/Client.ts">updateDnsRecords</a>({ ...params }) -> AmericancloudApi.RecordResponseDto</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 

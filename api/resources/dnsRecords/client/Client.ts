@@ -242,6 +242,8 @@ export class DnsRecordsClient {
     }
 
     /**
+     * Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+     *
      * @param {AmericancloudApi.UpdateRecordDto} request
      * @param {DnsRecordsClient.RequestOptions} requestOptions - Request-specific configuration.
      *

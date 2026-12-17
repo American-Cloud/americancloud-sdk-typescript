@@ -24,7 +24,7 @@ export interface UpdateRecordDto {
     type: UpdateRecordDto.Type;
     /** Record value (IP address, hostname, text, etc.) */
     content: string;
-    /** Time to live in seconds (60–86400) */
+    /** Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them. */
     ttl?: number;
     /** Priority (required for MX and SRV records) */
     priority?: number;

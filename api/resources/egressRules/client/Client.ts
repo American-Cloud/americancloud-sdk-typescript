@@ -135,6 +135,8 @@ export class EgressRulesClient {
     }
 
     /**
+     * Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+     *
      * @param {AmericancloudApi.CreateEgressRuleDto} request
      * @param {EgressRulesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -142,6 +144,7 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
      * @throws {@link errors.AmericancloudApiError}
      * @throws {@link errors.AmericancloudApiTimeoutError}
@@ -213,6 +216,11 @@ export class EgressRulesClient {
                     );
                 case 404:
                     throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );
@@ -451,6 +459,8 @@ export class EgressRulesClient {
     }
 
     /**
+     * Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+     *
      * @param {AmericancloudApi.UpdateEgressRuleDto} request
      * @param {EgressRulesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -458,6 +468,7 @@ export class EgressRulesClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
      * @throws {@link errors.AmericancloudApiError}
      * @throws {@link errors.AmericancloudApiTimeoutError}
@@ -530,6 +541,11 @@ export class EgressRulesClient {
                     );
                 case 404:
                     throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );
