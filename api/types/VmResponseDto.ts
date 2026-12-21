@@ -13,6 +13,8 @@ export interface VmResponseDto {
     region: string;
     /** Package label identifying the CPU/memory/disk preset this VM uses. */
     vmPackage?: string | undefined;
+    /** True when the VM runs on an older fixed-size plan. Such a VM cannot be resized until it moves to a current plan. Move it in the console, or contact support. */
+    legacyPlan: boolean;
     /** Number of virtual CPUs allocated to the VM. */
     cpu: number;
     /** Memory allocated to the VM, in megabytes. */

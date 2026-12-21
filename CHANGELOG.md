@@ -8,6 +8,37 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-21
+
+Tracks API 1.13.0. API 1.12.0 had no SDK release, so this version also holds its
+changes. No method or type is removed or renamed.
+
+### Added
+
+- `objectStorage.setUsageAlertObjectStorage`: sets the usage level, in GB, at
+  which the storage unit sends one email alert
+  (`PUT /object-storage/units/{storageUnitId}/usage-alert`). `thresholdGb` is
+  a whole number from 1 to 1,000,000, or `null` to remove the alert. The alert
+  does not limit storage. To limit storage, use
+  `objectStorage.setUserQuotaObjectStorage`.
+- `usageAlertGb` on `ObjectStorageUnitDto`
+  (`objectStorage.listUnitsObjectStorage`,
+  `objectStorage.createUnitObjectStorage`): the alert level in GB, or `null`
+  when the unit has no alert.
+- `legacyPlan` on `VmResponseDto` and `CreateVmResponseDto`. It is `true` for
+  a VM on an older fixed-size plan.
+
+### Fixed
+
+- `vms.scaleVms` throws `ConflictError` with `code` `vm_resize_not_supported`
+  for a VM on an older fixed-size plan. Before, the API answered `500`. The VM
+  does not change. When `legacyPlan` is `true`, move the VM to a current plan
+  in the console, then resize it.
+- `s3Path` on `BucketDto` (`objectStorage.listBucketsObjectStorage`) is now a
+  URL that finds the bucket: `https://<endpoint>/<tenant>:<bucket>`. Before,
+  it was `https://<endpoint>/<tenant>/<bucket>`, and that URL answered
+  `404 NoSuchBucket`. A public object opens at `s3Path` followed by `/<key>`.
+
 ## [1.11.1] - 2026-12-17
 
 Tracks API 1.11.1. No method or type is added, removed or renamed. The changes
@@ -498,7 +529,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-typescript/compare/v1.11.1...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-typescript/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.13.0
 [1.11.1]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.11.1
 [1.11.0]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.11.0
 [1.10.1]: https://github.com/American-Cloud/americancloud-sdk-typescript/releases/tag/v1.10.1

@@ -11,6 +11,6 @@ export interface BucketDto {
     numObjects: number;
     /** Total size of objects in the bucket, in kilobytes. */
     sizeKb: number;
-    /** S3-compatible path to the bucket. */
+    /** URL of the bucket on the object storage endpoint, in the form `https://<endpoint>/<tenant>:<bucket>`. A public object in the bucket opens at this URL followed by `/<key>`. */
     s3Path: string;
 }

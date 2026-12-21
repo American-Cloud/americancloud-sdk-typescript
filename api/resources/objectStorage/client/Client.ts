@@ -1102,6 +1102,114 @@ export class ObjectStorageClient {
     }
 
     /**
+     * Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+     *
+     * @param {AmericancloudApi.SetUsageAlertRequestDto} request
+     * @param {ObjectStorageClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link AmericancloudApi.BadRequestError}
+     * @throws {@link AmericancloudApi.UnauthorizedError}
+     * @throws {@link AmericancloudApi.ForbiddenError}
+     * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.InternalServerError}
+     * @throws {@link errors.AmericancloudApiError}
+     * @throws {@link errors.AmericancloudApiTimeoutError}
+     *
+     * @example
+     *     await client.objectStorage.setUsageAlertObjectStorage({
+     *         storageUnitId: "tenant$user",
+     *         thresholdGb: 200
+     *     })
+     */
+    public setUsageAlertObjectStorage(
+        request: AmericancloudApi.SetUsageAlertRequestDto,
+        requestOptions?: ObjectStorageClient.RequestOptions,
+    ): core.HttpResponsePromise<AmericancloudApi.ObjectStorageSuccessResponseDto> {
+        return core.HttpResponsePromise.fromPromise(this.__setUsageAlertObjectStorage(request, requestOptions));
+    }
+
+    private async __setUsageAlertObjectStorage(
+        request: AmericancloudApi.SetUsageAlertRequestDto,
+        requestOptions?: ObjectStorageClient.RequestOptions,
+    ): Promise<core.WithRawResponse<AmericancloudApi.ObjectStorageSuccessResponseDto>> {
+        const { storageUnitId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.AmericancloudApiEnvironment.Production,
+                `api/v1/object-storage/units/${core.url.encodePathParam(storageUnitId, errors.AmericancloudApiError)}/usage-alert`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as AmericancloudApi.ObjectStorageSuccessResponseDto,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new AmericancloudApi.BadRequestError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new AmericancloudApi.UnauthorizedError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new AmericancloudApi.ForbiddenError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new AmericancloudApi.NotFoundError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new AmericancloudApi.InternalServerError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.AmericancloudApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/api/v1/object-storage/units/{storageUnitId}/usage-alert",
+        );
+    }
+
+    /**
      * Deletes an object storage unit
      *
      * @param {AmericancloudApi.DeleteUnitObjectStorageRequest} request

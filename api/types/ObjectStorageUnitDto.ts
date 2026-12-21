@@ -11,4 +11,6 @@ export interface ObjectStorageUnitDto {
     sizeKb?: number | undefined;
     /** Total storage allowed on the storage unit, in kilobytes. Null means no limit (unlimited). */
     limitKb?: (number | null) | undefined;
+    /** Usage level of the storage unit, in gigabytes, at which one email alert is sent. Null means no alert is set. The alert does not limit storage. */
+    usageAlertGb: number | null;
 }

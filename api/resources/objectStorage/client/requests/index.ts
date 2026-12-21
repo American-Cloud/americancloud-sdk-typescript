@@ -8,4 +8,5 @@ export type { GetKeysObjectStorageRequest } from "./GetKeysObjectStorageRequest.
 export type { ListAccessKeysObjectStorageRequest } from "./ListAccessKeysObjectStorageRequest.js";
 export type { ListBucketsObjectStorageRequest } from "./ListBucketsObjectStorageRequest.js";
 export type { ListUnitsObjectStorageRequest } from "./ListUnitsObjectStorageRequest.js";
+export type { SetUsageAlertRequestDto } from "./SetUsageAlertRequestDto.js";
 export type { SetUserQuotaRequestDto } from "./SetUserQuotaRequestDto.js";
