@@ -57,11 +57,11 @@ export class AmericancloudApiClient {
     protected _databaseRegions: DatabaseRegionsClient | undefined;
     protected _databaseInfrastructure: DatabaseInfrastructureClient | undefined;
     protected _databaseOperations: DatabaseOperationsClient | undefined;
+    protected _sshKeys: SshKeysClient | undefined;
     protected _dnsZones: DnsZonesClient | undefined;
     protected _dnsRecords: DnsRecordsClient | undefined;
     protected _kubernetes: KubernetesClient | undefined;
     protected _objectStorage: ObjectStorageClient | undefined;
-    protected _sshKeys: SshKeysClient | undefined;
     protected _blockStorage: BlockStorageClient | undefined;
     protected _snapshots: SnapshotsClient | undefined;
     protected _whoami: WhoamiClient | undefined;
@@ -143,6 +143,10 @@ export class AmericancloudApiClient {
         return (this._databaseOperations ??= new DatabaseOperationsClient(this._options));
     }
 
+    public get sshKeys(): SshKeysClient {
+        return (this._sshKeys ??= new SshKeysClient(this._options));
+    }
+
     public get dnsZones(): DnsZonesClient {
         return (this._dnsZones ??= new DnsZonesClient(this._options));
     }
@@ -157,10 +161,6 @@ export class AmericancloudApiClient {
 
     public get objectStorage(): ObjectStorageClient {
         return (this._objectStorage ??= new ObjectStorageClient(this._options));
-    }
-
-    public get sshKeys(): SshKeysClient {
-        return (this._sshKeys ??= new SshKeysClient(this._options));
     }
 
     public get blockStorage(): BlockStorageClient {

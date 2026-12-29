@@ -144,6 +144,7 @@ export class DnsRecordsClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
      * @throws {@link errors.AmericancloudApiError}
      * @throws {@link errors.AmericancloudApiTimeoutError}
@@ -219,6 +220,11 @@ export class DnsRecordsClient {
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new AmericancloudApi.InternalServerError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
@@ -242,7 +248,7 @@ export class DnsRecordsClient {
     }
 
     /**
-     * Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+     * Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
      *
      * @param {AmericancloudApi.UpdateRecordDto} request
      * @param {DnsRecordsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -251,6 +257,7 @@ export class DnsRecordsClient {
      * @throws {@link AmericancloudApi.UnauthorizedError}
      * @throws {@link AmericancloudApi.ForbiddenError}
      * @throws {@link AmericancloudApi.NotFoundError}
+     * @throws {@link AmericancloudApi.ConflictError}
      * @throws {@link AmericancloudApi.InternalServerError}
      * @throws {@link errors.AmericancloudApiError}
      * @throws {@link errors.AmericancloudApiTimeoutError}
@@ -328,6 +335,11 @@ export class DnsRecordsClient {
                         _response.error.body as AmericancloudApi.ApiErrorDto,
                         _response.rawResponse,
                     );
+                case 409:
+                    throw new AmericancloudApi.ConflictError(
+                        _response.error.body as AmericancloudApi.ApiErrorDto,
+                        _response.rawResponse,
+                    );
                 case 500:
                     throw new AmericancloudApi.InternalServerError(
                         _response.error.body as AmericancloudApi.ApiErrorDto,
@@ -351,6 +363,8 @@ export class DnsRecordsClient {
     }
 
     /**
+     * Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+     *
      * @param {AmericancloudApi.DeleteRecordBody} request
      * @param {DnsRecordsClient.RequestOptions} requestOptions - Request-specific configuration.
      *

@@ -16,7 +16,7 @@ export interface CreateDatabaseClusterDto {
     userClusterId?: string;
     /** Database cluster name. Must comply with Kubernetes naming rules. */
     dbClusterName: string;
-    /** SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`. */
+    /** Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`. */
     sshKey?: string;
     /** Identifier of the database offering to use. */
     offeringId?: string;

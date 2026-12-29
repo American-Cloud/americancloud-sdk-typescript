@@ -15,6 +15,12 @@ export interface DeleteRecordBody {
     name: string;
     /** Record type */
     type: string;
-    /** Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry. */
+    /** Specific record value to remove. Used for a name that holds more than one value to target a single entry. */
     content?: string;
+    /** Priority of the MX or SRV value to remove. Use it when several values have the same target. */
+    priority?: number;
+    /** Weight of the SRV value to remove. Use it when several values have the same target. */
+    weight?: number;
+    /** Port of the SRV value to remove. Use it when several values have the same target. */
+    port?: number;
 }

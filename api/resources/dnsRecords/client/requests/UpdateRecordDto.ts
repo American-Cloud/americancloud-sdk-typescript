@@ -24,7 +24,7 @@ export interface UpdateRecordDto {
     type: UpdateRecordDto.Type;
     /** Record value (IP address, hostname, text, etc.) */
     content: string;
-    /** Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them. */
+    /** Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them. */
     ttl?: number;
     /** Priority (required for MX and SRV records) */
     priority?: number;
@@ -32,6 +32,14 @@ export interface UpdateRecordDto {
     weight?: number;
     /** Port (required for SRV records) */
     port?: number;
+    /** The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value. */
+    currentContent?: string;
+    /** Priority of the MX or SRV value to update. Use it when several values have the same target. */
+    currentPriority?: number;
+    /** Weight of the SRV value to update. Use it when several values have the same target. */
+    currentWeight?: number;
+    /** Port of the SRV value to update. Use it when several values have the same target. */
+    currentPort?: number;
 }
 
 export namespace UpdateRecordDto {
